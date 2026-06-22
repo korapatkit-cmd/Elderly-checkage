@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตรวจสอบสิทธิ์ผู้สูงอายุ</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    background:linear-gradient(135deg,#ffe6f0,#e6f7ff);
+    text-align:center;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    width:380px;
+    margin:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1{ color:#ff5c8a; }
+
+input, select{
+    width:80%;
+    padding:10px;
+    margin:5px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+button{
+    background:#ff5c8a;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#ff2f6d;
+}
+
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.doc{
+    text-align:left;
+    margin-top:15px;
+    background:#f9f9f9;
+    padding:10px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>👵👴 ตรวจสอบสิทธิ์</h1>
+    <p>เบี้ยยังชีพผู้สูงอายุ</p>
+
+    <input type="number" id="day" placeholder="วันเกิด">
+
+    <select id="month">
+        <option value="">-- เลือกเดือน --</option>
+        <option value="1">มกราคม</option>
+        <option value="2">กุมภาพันธ์</option>
+        <option value="3">มีนาคม</option>
+        <option value="4">เมษายน</option>
+        <option value="5">พฤษภาคม</option>
+        <option value="6">มิถุนายน</option>
+        <option value="7">กรกฎาคม</option>
+        <option value="8">สิงหาคม</option>
+        <option value="9">กันยายน</option>
+        <option value="10">ตุลาคม</option>
+        <option value="11">พฤศจิกายน</option>
+        <option value="12">ธันวาคม</option>
+    </select>
+
+    <input type="number" id="year" placeholder="ปีเกิด (พ.ศ.)">
+
+    <br>
+    <button onclick="check()">ตรวจสอบสิทธิ์</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="doc">
+        <b>📄 เอกสารที่ต้องใช้</b>
+        <ul>
+            <li>บัตรประชาชนตัวจริง</li>
+            <li>ทะเบียนบ้าน</li>
+            <li>สมุดบัญชีธนาคาร</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+function check(){
+
+    let d = parseInt(document.getElementById("day").value);
+    let m = parseInt(document.getElementById("month").value);
+    let y = parseInt(document.getElementById("year").value);
+
+    let result = document.getElementById("result");
+
+    if(!d || !m || !y){
+        result.innerHTML = "⚠️ กรุณากรอกข้อมูลให้ครบ";
+        return;
+    }
+
+    let birthYearCE = y - 543;
+    let birthDate = new Date(birthYearCE, m-1, d);
+    let today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let mDiff = today.getMonth() - birthDate.getMonth();
+
+    if(mDiff < 0 || (mDiff === 0 && today.getDate() < birthDate.getDate())){
+        age--;
+    }
+
+    if(age >= 60){
+        result.innerHTML = "✅ มีสิทธิรับเบี้ยยังชีพ (อายุ " + age + " ปี)";
+    }
+    else if(age == 59){
+        result.innerHTML = "🟡 ใกล้มีสิทธิ สามารถลงทะเบียนล่วงหน้าได้";
+    }
+    else{
+        result.innerHTML = "❌ ยังไม่มีสิทธิ (อายุ " + age + " ปี)";
+    }
+}
+</script>
+
+</body>
+</html>
